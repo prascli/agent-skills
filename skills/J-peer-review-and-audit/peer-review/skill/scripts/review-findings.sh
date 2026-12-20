@@ -44,6 +44,13 @@ import hashlib, json, os, re, sys, datetime
 
 store, cmd, args = sys.argv[1], sys.argv[2], sys.argv[3:]
 
+def real_calendar_day(value):
+    try:
+        datetime.date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
 def load():
     rows = []
     if os.path.exists(store):
@@ -163,7 +170,7 @@ if cmd == "record":
     for i, name in enumerate(args):
         if i not in flagged and name.startswith("--") and name not in ("--run", "--scope", "--kind", "--date"):
             print(f"review-findings record: unknown option '{name}'", file=sys.stderr); sys.exit(2)
-        if name == "--date" and (i + 1 == len(args) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', args[i + 1])):
+        if name == "--date" and (i + 1 == len(args) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', args[i + 1]) or not real_calendar_day(args[i + 1])):
             print("review-findings record: --date needs YYYY-MM-DD", file=sys.stderr); sys.exit(2)
     reports = [a for i, a in enumerate(args) if i not in flagged and not a.startswith("--")]
     if not reports:
