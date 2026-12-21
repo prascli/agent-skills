@@ -849,7 +849,7 @@ case_findings_record_bad_date() {
     [[ -s "$store" ]] || return 1
     cp -- "$store" "$store.before" || return 1
 
-    for date in yesterday 12/01/2026 2026-13-45 2026-02-30 "" missing; do
+    for date in yesterday 12/01/2026 2026-13-45 2026-02-30 2025-02-29 1900-02-29 "" missing; do
         args=(--date)
         [[ "$date" == missing ]] || args+=("$date")
         rc=0
